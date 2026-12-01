@@ -2,6 +2,7 @@
     --bg: #f7f3eb;
     --card: #ffffff;
     --primary: #8c4a32;
+    --primary-dark: #5e2f1e;
     --primary-hover: #6e3824;
     --accent: #e8dfd1;
     --text: #2c241e;
@@ -26,7 +27,7 @@ header {
     background-color: var(--primary);
     color: #fffaf3;
     text-align: center;
-    padding: 32px 20px;
+    padding: 28px 20px 22px;
 }
 
 header h1 {
@@ -40,28 +41,61 @@ header p {
     opacity: 0.9;
 }
 
-/* Abas */
-.tabs {
+/* NÍVEL 1: Menu Principal */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    background-color: var(--primary-dark);
+}
+
+.main-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fffaf3;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.main-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.main-btn.active {
+    background: var(--bg);
+    color: var(--primary-dark);
+    border-color: var(--bg);
+}
+
+/* NÍVEL 2: Sub-abas */
+.sub-tabs {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 16px;
+    padding: 14px 16px;
     background-color: var(--accent);
     border-bottom: 1px solid var(--border);
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 
 .tab-btn {
     background: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 10px 16px;
+    padding: 8px 14px;
     border-radius: 20px;
     cursor: pointer;
     font-family: 'Segoe UI', sans-serif;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     transition: 0.2s;
 }
 
@@ -76,8 +110,8 @@ header p {
 }
 
 .container {
-    max-width: 900px;
-    margin: 0 auto;
+    max-width: 920px;
+    margin: 26px auto 0;
     padding: 0 20px;
 }
 
@@ -90,7 +124,7 @@ header p {
 }
 
 .form-section {
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 
 .form-section h2 {
@@ -161,24 +195,25 @@ input, select, textarea {
     font-size: 0.9rem;
 }
 
-.filter-btn {
+.filter-btn, .meet-filter-btn, .creator-filter-btn {
     background: var(--card);
     border: 1px solid var(--border);
     padding: 6px 12px;
     border-radius: 14px;
     cursor: pointer;
     font-size: 0.85rem;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-.filter-btn.active {
+.filter-btn.active, .meet-filter-btn.active, .creator-filter-btn.active {
     background: var(--text);
     color: white;
 }
 
-/* Grade de Livros */
+/* Grade de Cards */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 18px;
 }
 
@@ -191,6 +226,12 @@ input, select, textarea {
     flex-direction: column;
     justify-content: space-between;
     gap: 10px;
+}
+
+/* Estilo especial tipo "Post-it / Mural de Faculdade" para os encontros */
+.mural-card {
+    border-top: 5px solid var(--primary);
+    background: #fffdf9;
 }
 
 .badges {
@@ -209,9 +250,14 @@ input, select, textarea {
     font-weight: 600;
 }
 
+.rank-badge {
+    background: #f5c542;
+    color: #2c241e;
+}
+
 .book-card h3 {
     font-size: 1.15rem;
-    margin-top: 4px;
+    margin-top: 6px;
 }
 
 .author {
@@ -229,6 +275,17 @@ input, select, textarea {
     padding: 10px;
     border-radius: 8px;
     border-left: 3px solid var(--primary);
+}
+
+.meet-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.88rem;
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: underline;
+    word-break: break-all;
 }
 
 .card-footer {
@@ -254,4 +311,44 @@ input, select, textarea {
 .btn-delete:hover {
     background: #b83b3b;
     color: white;
+}
+
+/* Cantinho da Criadora */
+.creator-card h2 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.creator-bio {
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+.creator-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.social-btn {
+    text-decoration: none;
+    background: var(--primary);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.social-btn:hover {
+    background: var(--primary-hover);
 }
