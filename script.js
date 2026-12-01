@@ -1,8 +1,6 @@
 let currentMainSection = 'leitura';
 let currentLeituraTab = 'lidos';
 let currentThemeFilter = 'Todos';
-let currentMeetFilter = 'Todos';
-let currentCreatorFilter = 'Todos';
 
 const tabNames = {
     'lidos': '✅ Lidos no Ano',
@@ -12,51 +10,132 @@ const tabNames = {
     'acervo': '🔄 Acervo & Trocas'
 };
 
-// Dados de Leitura
-let books = JSON.parse(localStorage.getItem('clubeLivroV3')) || [
-    { id: 1, tab: 'lidos', title: 'Torto Arado', author: 'Itamar Vieira Junior', member: 'Você', theme: 'Clássicos / Outros', rating: 5, acervoType: '', notes: 'Leitura marcante do ano.' },
-    { id: 2, tab: 'quero-ler', title: 'O Priorado da Laranjeira', author: 'Samantha Shannon', member: 'Você', theme: 'Fantasia', rating: 0, acervoType: '', notes: 'Próxima fantasia épica da lista.' },
-    { id: 3, tab: 'diario', title: 'A Biblioteca da Meia-Noite', author: 'Matt Haig', member: 'Você', theme: 'Ficção Científica', rating: 4, acervoType: '', notes: 'Página 142: Reflexão incrível sobre escolhas.' },
-    { id: 4, tab: 'clube', title: 'Jantar Secreto', author: 'Raphael Montes', member: 'Mariana', theme: 'Suspense / Thriller', rating: 5, acervoType: '', notes: 'O final me deixou sem palavras! Melhor escolha do clube.' },
-    { id: 5, tab: 'clube', title: 'O Hobbit', author: 'J.R.R. Tolkien', member: 'Lucas', theme: 'Fantasia', rating: 5, acervoType: '', notes: 'Clássico maravilhoso para ler em grupo.' },
-    { id: 6, tab: 'acervo', title: 'Duna (Edição Capa Dura)', author: 'Frank Herbert', member: 'Lucas', theme: 'Ficção Científica', rating: 5, acervoType: '🤝 Empréstimo (Físico)', notes: 'Disponível para emprestar por 30 dias.' },
-    { id: 7, tab: 'acervo', title: 'Solo Leveling - Vol. 1 (EPUB)', author: 'Chugong', member: 'Ana', theme: 'Mangá / Manhwa', rating: 5, acervoType: '📱 Digital (EPUB / PDF)', notes: 'Arquivo leve em português pronto para baixar.' }
+// Dados de Leitura (Exemplos iniciais)
+let books = JSON.parse(localStorage.getItem('clubeLivroV4')) || [
+    {
+        id: 1,
+        tab: 'lidos',
+        title: 'Torto Arado',
+        author: 'Itamar Vieira Junior',
+        member: 'Você',
+        theme: 'Clássicos / Outros',
+        readFormat: '📖 Li no Físico',
+        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
+        rating: 5,
+        acervoType: '',
+        affiliateLink: 'https://www.amazon.com.br',
+        notes: 'Leitura marcante do ano.'
+    },
+    {
+        id: 2,
+        tab: 'quero-ler',
+        title: 'O Priorado da Laranjeira',
+        author: 'Samantha Shannon',
+        member: 'Você',
+        theme: 'Fantasia',
+        readFormat: '⏳ Ainda não li',
+        availableFormats: ['📖 Físico', '📱 Digital'],
+        rating: 0,
+        acervoType: '',
+        affiliateLink: '',
+        notes: 'Próxima fantasia épica da lista.'
+    },
+    {
+        id: 3,
+        tab: 'diario',
+        title: 'A Biblioteca da Meia-Noite',
+        author: 'Matt Haig',
+        member: 'Você',
+        theme: 'Ficção Científica',
+        readFormat: '🎧 Ouvi em Audiobook',
+        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
+        rating: 4,
+        acervoType: '',
+        affiliateLink: '',
+        notes: 'Narração impecável! Reflexão incrível sobre escolhas.'
+    },
+    {
+        id: 4,
+        tab: 'clube',
+        title: 'Jantar Secreto',
+        author: 'Raphael Montes',
+        member: 'Mariana',
+        theme: 'Suspense / Thriller',
+        readFormat: '📱 Li no Digital',
+        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
+        rating: 5,
+        acervoType: '',
+        affiliateLink: '',
+        notes: 'O final me deixou sem palavras! Melhor escolha do clube.'
+    },
+    {
+        id: 5,
+        tab: 'clube',
+        title: 'Omniscient Reader\'s Viewpoint',
+        author: 'Sing Shong',
+        member: 'Lucas',
+        theme: 'Mangá / Manhwa / HQ',
+        readFormat: '📱 Li no Digital',
+        availableFormats: ['📖 Físico', '📱 Digital'],
+        rating: 5,
+        acervoType: '',
+        affiliateLink: '',
+        notes: 'Manhwa viciante demais para ler em grupo.'
+    },
+    {
+        id: 6,
+        tab: 'acervo',
+        title: 'Duna (Edição Capa Dura)',
+        author: 'Frank Herbert',
+        member: 'Lucas',
+        theme: 'Ficção Científica',
+        readFormat: '📖 Li no Físico',
+        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
+        rating: 5,
+        acervoType: '🤝 Empréstimo (Físico)',
+        affiliateLink: '',
+        notes: 'Disponível para emprestar por 30 dias.'
+    }
 ];
 
-// Dados do Mural de Encontros (Multitema)
-let meetings = JSON.parse(localStorage.getItem('clubeEncontrosV2')) || [
+// Dados do Mural de Encontros
+let meetings = JSON.parse(localStorage.getItem('clubeEncontrosV3')) || [
     {
         id: 101,
-        category: '📚 Leitura',
         title: 'Debate Final: Jantar Secreto',
         format: '💻 Online (Meet / Discord)',
         datetime: 'Domingo, 18h00',
         location: 'https://meet.google.com',
         host: 'Você',
         desc: 'Vamos comentar os capítulos finais e escolher o próximo livro do mês!'
-    },
-    {
-        id: 102,
-        category: '🎬 Filmes & Séries',
-        title: 'Sessão Comentada: Ruptura (Severance)',
-        format: '💻 Online (Meet / Discord)',
-        datetime: 'Sexta-feira, 21h00',
-        location: 'https://meet.google.com',
-        host: 'Lucas',
-        desc: 'Teorias para a próxima temporada!'
     }
 ];
 
-// Indicações da Criadora (Multitema - você pode editar livremente aqui!)
+// Indicações da Criadora (Focado apenas em Leitura + Link de Afiliado)
 const creatorPicks = [
-    { category: '📚 Leitura', title: 'A Sombra do Vento', subtitle: 'Carlos Ruiz Zafón', rating: 5, notes: 'Um livro sobre o amor pelos livros, cheio de mistério e escrita poética.' },
-    { category: '⛩️ Animes & Mangás', title: 'Omniscient Reader\'s Viewpoint', subtitle: 'Sing Shong (Manhwa)', rating: 5, notes: 'História inteligente e viciante para maratonar.' },
-    { category: '🎬 Filmes & Séries', title: 'A Chegada (Arrival)', subtitle: 'Direção: Denis Villeneuve', rating: 5, notes: 'Ficção científica emocionante sobre linguagem e tempo.' },
-    { category: '🎮 Games', title: 'Hollow Knight', subtitle: 'Team Cherry', rating: 5, notes: 'Trilha sonora impecável e exploração maravilhosa.' },
-    { category: '🎵 Música', title: 'Folklore (Álbum)', subtitle: 'Taylor Swift', rating: 5, notes: 'Perfeito para colocar de fundo enquanto lê.' }
+    {
+        title: 'A Sombra do Vento',
+        author: 'Carlos Ruiz Zafón',
+        theme: 'Clássicos / Outros',
+        readFormat: '📖 Li no Físico',
+        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
+        rating: 5,
+        affiliateLink: 'https://www.amazon.com.br',
+        notes: 'Um livro sobre o amor pelos livros, cheio de mistério e uma escrita poética inesquecível.'
+    },
+    {
+        title: 'Omniscient Reader\'s Viewpoint',
+        author: 'Sing Shong',
+        theme: 'Mangá / Manhwa / HQ',
+        readFormat: '📱 Li no Digital',
+        availableFormats: ['📖 Físico', '📱 Digital'],
+        rating: 5,
+        affiliateLink: 'https://www.amazon.com.br',
+        notes: 'Para quem quer começar nos manhwas com uma história inteligente e viciante.'
+    }
 ];
 
-// Elementos da tela
+// Elementos
 const mainButtons = document.querySelectorAll('.main-btn');
 const leituraSubtabs = document.getElementById('leitura-subtabs');
 const tabButtons = document.querySelectorAll('.tab-btn');
@@ -70,6 +149,7 @@ const booksGrid = document.getElementById('books-grid');
 
 const bookForm = document.getElementById('book-form');
 const meetingForm = document.getElementById('meeting-form');
+const acervoExtra = document.getElementById('acervo-extra');
 const acervoSelect = document.getElementById('acervo-type');
 const digitalBox = document.getElementById('digital-upload-box');
 const formHeading = document.getElementById('form-heading');
@@ -80,14 +160,13 @@ function renderStars(num) {
     return '⭐'.repeat(n);
 }
 
-// NÍVEL 1: Trocar entre Leitura, Mural de Encontros e Cantinho da Criadora
+// Menu Principal
 mainButtons.forEach(btn => {
     btn.addEventListener('click', () => {
         mainButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentMainSection = btn.dataset.main;
 
-        // Esconde tudo antes de mostrar a seção escolhida
         leituraSubtabs.style.display = 'none';
         bookFormSection.style.display = 'none';
         meetingsView.style.display = 'none';
@@ -108,7 +187,7 @@ mainButtons.forEach(btn => {
     });
 });
 
-// NÍVEL 2: Trocar sub-abas dentro de Leitura
+// Sub-abas de Leitura
 tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
         tabButtons.forEach(b => b.classList.remove('active'));
@@ -133,7 +212,7 @@ function updateLeituraView() {
     formHeading.textContent = `Adicionar em: ${tabNames[currentLeituraTab]}`;
 
     const isAcervo = currentLeituraTab === 'acervo';
-    acervoSelect.style.display = isAcervo ? 'block' : 'none';
+    acervoExtra.style.display = isAcervo ? 'block' : 'none';
     themeFilters.style.display = isAcervo ? 'flex' : 'none';
     digitalBox.style.display = (isAcervo && acervoSelect.value.includes('Digital')) ? 'block' : 'none';
 
@@ -144,7 +223,6 @@ acervoSelect.addEventListener('change', () => {
     digitalBox.style.display = acervoSelect.value.includes('Digital') ? 'block' : 'none';
 });
 
-// Filtros
 document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -154,27 +232,14 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     });
 });
 
-document.querySelectorAll('.meet-filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelectorAll('.meet-filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentMeetFilter = btn.dataset.mfilter;
-        renderMeetings();
-    });
-});
-
-document.querySelectorAll('.creator-filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelectorAll('.creator-filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCreatorFilter = btn.dataset.cfilter;
-        renderCreatorPicks();
-    });
-});
-
 // Salvar Livro
 bookForm.addEventListener('submit', (e) => {
     e.preventDefault();
+
+    // Pega todos os formatos disponíveis marcados nas caixinhas
+    const selectedAvail = Array.from(document.querySelectorAll('input[name="avail-format"]:checked'))
+        .map(cb => cb.value);
+
     const newBook = {
         id: Date.now(),
         tab: currentLeituraTab,
@@ -182,23 +247,25 @@ bookForm.addEventListener('submit', (e) => {
         author: document.getElementById('author').value,
         member: document.getElementById('member-name').value || 'Membro do Clube',
         theme: document.getElementById('theme').value,
+        readFormat: document.getElementById('read-format').value,
+        availableFormats: selectedAvail,
         rating: Number(document.getElementById('rating').value),
         acervoType: currentLeituraTab === 'acervo' ? acervoSelect.value : '',
+        affiliateLink: document.getElementById('affiliate-link').value.trim(),
         notes: document.getElementById('notes').value
     };
 
     books.unshift(newBook);
-    localStorage.setItem('clubeLivroV3', JSON.stringify(books));
+    localStorage.setItem('clubeLivroV4', JSON.stringify(books));
     bookForm.reset();
     renderBooks();
 });
 
-// Salvar Encontro no Mural
+// Salvar Encontro
 meetingForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const newMeeting = {
         id: Date.now(),
-        category: document.getElementById('meet-category').value,
         title: document.getElementById('meet-title').value,
         format: document.getElementById('meet-format').value,
         datetime: document.getElementById('meet-datetime').value,
@@ -208,20 +275,20 @@ meetingForm.addEventListener('submit', (e) => {
     };
 
     meetings.unshift(newMeeting);
-    localStorage.setItem('clubeEncontrosV2', JSON.stringify(meetings));
+    localStorage.setItem('clubeEncontrosV3', JSON.stringify(meetings));
     meetingForm.reset();
     renderMeetings();
 });
 
 function deleteBook(id) {
     books = books.filter(b => b.id !== id);
-    localStorage.setItem('clubeLivroV3', JSON.stringify(books));
+    localStorage.setItem('clubeLivroV4', JSON.stringify(books));
     renderBooks();
 }
 
 function deleteMeeting(id) {
     meetings = meetings.filter(m => m.id !== id);
-    localStorage.setItem('clubeEncontrosV2', JSON.stringify(meetings));
+    localStorage.setItem('clubeEncontrosV3', JSON.stringify(meetings));
     renderMeetings();
 }
 
@@ -240,18 +307,29 @@ function renderBooks() {
     }
 
     filtered.forEach(book => {
+        const availText = (book.availableFormats && book.availableFormats.length > 0)
+            ? `<p class="avail-info"><strong>Disponível em:</strong> ${book.availableFormats.join(' • ')}</p>`
+            : '';
+
+        const buyButton = book.affiliateLink
+            ? `<a href="${book.affiliateLink}" target="_blank" rel="noopener noreferrer" class="buy-btn">🛒 Onde comprar</a>`
+            : '';
+
         const card = document.createElement('div');
         card.className = 'book-card';
         card.innerHTML = `
             <div>
                 <div class="badges">
                     <span class="badge">${book.theme}</span>
+                    ${book.readFormat ? `<span class="badge">${book.readFormat}</span>` : ''}
                     ${book.acervoType ? `<span class="badge">${book.acervoType}</span>` : ''}
                 </div>
                 <h3>${book.title}</h3>
                 <p class="author">por ${book.author}</p>
+                ${availText}
                 <p style="margin: 8px 0;">${renderStars(book.rating)}</p>
                 ${book.notes ? `<p class="notes">${book.notes}</p>` : ''}
+                ${buyButton}
             </div>
             <div class="card-footer">
                 <span>👤 ${book.member}</span>
@@ -271,11 +349,15 @@ function renderTop5() {
         .slice(0, 5);
 
     if (topBooks.length === 0) {
-        booksGrid.innerHTML = '<p style="color: #6e6259; font-family: sans-serif;">Avalie livros na sub-aba <strong>Clube & Resenhas</strong> para gerar o pódio!</p>';
+        booksGrid.innerHTML = '<p style="color: #6e6259; font-family: sans-serif;">Avalie obras na sub-aba <strong>Clube & Resenhas</strong> para gerar o pódio!</p>';
         return;
     }
 
     topBooks.forEach((book, index) => {
+        const buyButton = book.affiliateLink
+            ? `<a href="${book.affiliateLink}" target="_blank" rel="noopener noreferrer" class="buy-btn">🛒 Onde comprar</a>`
+            : '';
+
         const card = document.createElement('div');
         card.className = 'book-card';
         card.innerHTML = `
@@ -288,6 +370,7 @@ function renderTop5() {
                 <p class="author">por ${book.author}</p>
                 <p style="margin: 8px 0;">${renderStars(book.rating)}</p>
                 ${book.notes ? `<p class="notes">${book.notes}</p>` : ''}
+                ${buyButton}
             </div>
             <div class="card-footer">
                 <span>Indicado por: ${book.member}</span>
@@ -297,20 +380,15 @@ function renderTop5() {
     });
 }
 
-// Renderizar Mural de Encontros (Multitema)
+// Renderizar Mural de Encontros
 function renderMeetings() {
     booksGrid.innerHTML = '';
-    let filtered = meetings;
-    if (currentMeetFilter !== 'Todos') {
-        filtered = meetings.filter(m => m.category === currentMeetFilter);
-    }
-
-    if (filtered.length === 0) {
-        booksGrid.innerHTML = '<p style="color: #6e6259; font-family: sans-serif;">Nenhum encontro agendado para esta categoria.</p>';
+    if (meetings.length === 0) {
+        booksGrid.innerHTML = '<p style="color: #6e6259; font-family: sans-serif;">Nenhum encontro agendado no momento.</p>';
         return;
     }
 
-    filtered.forEach(m => {
+    meetings.forEach(m => {
         const isLink = m.location.startsWith('http');
         const locationHtml = isLink
             ? `<a href="${m.location}" target="_blank" class="meet-link">🔗 Acessar link do encontro</a>`
@@ -321,7 +399,6 @@ function renderMeetings() {
         card.innerHTML = `
             <div>
                 <div class="badges">
-                    <span class="badge">${m.category}</span>
                     <span class="badge">${m.format}</span>
                     <span class="badge">🗓️ ${m.datetime}</span>
                 </div>
@@ -338,27 +415,32 @@ function renderMeetings() {
     });
 }
 
-// Renderizar Indicações da Criadora (Multitema)
+// Renderizar Indicações da Criadora (Focado em Leitura + Link de compra)
 function renderCreatorPicks() {
     booksGrid.innerHTML = '';
-    let filtered = creatorPicks;
-    if (currentCreatorFilter !== 'Todos') {
-        filtered = creatorPicks.filter(p => p.category === currentCreatorFilter);
-    }
+    creatorPicks.forEach(pick => {
+        const availText = (pick.availableFormats && pick.availableFormats.length > 0)
+            ? `<p class="avail-info"><strong>Disponível em:</strong> ${pick.availableFormats.join(' • ')}</p>`
+            : '';
 
-    filtered.forEach(pick => {
+        const buyButton = pick.affiliateLink
+            ? `<a href="${pick.affiliateLink}" target="_blank" rel="noopener noreferrer" class="buy-btn">🛒 Comprar pelo meu link</a>`
+            : '';
+
         const card = document.createElement('div');
         card.className = 'book-card';
         card.innerHTML = `
             <div>
                 <div class="badges">
-                    <span class="badge">${pick.category}</span>
-                    <span class="badge rank-badge">✨ Indicação</span>
+                    <span class="badge">${pick.theme}</span>
+                    <span class="badge">${pick.readFormat}</span>
                 </div>
                 <h3>${pick.title}</h3>
-                <p class="author">${pick.subtitle}</p>
+                <p class="author">por ${pick.author}</p>
+                ${availText}
                 <p style="margin: 8px 0;">${renderStars(pick.rating)}</p>
                 <p class="notes">${pick.notes}</p>
+                ${buyButton}
             </div>
         `;
         booksGrid.appendChild(card);
