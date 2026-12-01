@@ -52,7 +52,6 @@
                     </select>
                 </div>
 
-                <!-- Como leu + Nota -->
                 <div class="row">
                     <select id="read-format">
                         <option value="📖 Li no Físico">📖 Como li: Livro Físico</option>
@@ -71,7 +70,6 @@
                     </select>
                 </div>
 
-                <!-- Onde a história está disponível (Múltipla escolha) -->
                 <div class="checkbox-group">
                     <span class="group-label">Formatos em que esta obra está disponível:</span>
                     <div class="checkbox-options">
@@ -81,7 +79,6 @@
                     </div>
                 </div>
 
-                <!-- Opções exclusivas da aba Acervo -->
                 <div id="acervo-extra" style="display: none;">
                     <select id="acervo-type" style="margin-bottom: 10px;">
                         <option value="🤝 Empréstimo (Físico)">🤝 Físico: Empréstimo</option>
@@ -96,7 +93,6 @@
                     </div>
                 </div>
 
-                <!-- Campo exclusivo para link de compra/afiliado da criadora -->
                 <input type="url" id="affiliate-link" placeholder="🔗 Link de compra / afiliado (Opcional - exclusivo para suas indicações)">
 
                 <textarea id="notes" rows="3" placeholder="Escreva suas impressões, citação favorita ou detalhes da troca/empréstimo..."></textarea>
@@ -168,6 +164,49 @@
                     <a href="https://tiktok.com" target="_blank" class="social-btn">🎵 TikTok</a>
                     <a href="https://skoob.com.br" target="_blank" class="social-btn">📚 Skoob / Goodreads</a>
                 </div>
+            </div>
+
+            <!-- Formulário para você mesma adicionar e remover suas indicações -->
+            <div class="card form-section">
+                <h2>🌟 Adicionar Nova Indicação Pessoal</h2>
+                <form id="creator-form">
+                    <div class="row">
+                        <input type="text" id="cp-title" placeholder="Título da obra" required>
+                        <input type="text" id="cp-author" placeholder="Autor(a)" required>
+                    </div>
+                    <div class="row">
+                        <select id="cp-theme">
+                            <option value="Fantasia">🐉 Fantasia</option>
+                            <option value="Romance">💕 Romance</option>
+                            <option value="Suspense / Thriller">🕵️ Suspense / Thriller</option>
+                            <option value="Ficção Científica">🚀 Ficção Científica</option>
+                            <option value="Mangá / Manhwa / HQ">⛩️ Mangá / Manhwa / HQ</option>
+                            <option value="Não-Ficção / Biografia">🧠 Não-Ficção</option>
+                            <option value="Clássicos / Outros">📜 Clássicos / Outros</option>
+                        </select>
+                        <select id="cp-read-format">
+                            <option value="📖 Li no Físico">📖 Como li: Físico</option>
+                            <option value="📱 Li no Digital">📱 Como li: Digital</option>
+                            <option value="🎧 Ouvi em Audiobook">🎧 Como li: Audiobook</option>
+                        </select>
+                        <select id="cp-rating">
+                            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                            <option value="3">⭐⭐⭐ (3/5)</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-group">
+                        <span class="group-label">Disponível em:</span>
+                        <div class="checkbox-options">
+                            <label><input type="checkbox" name="cp-avail" value="📖 Físico" checked> 📖 Físico</label>
+                            <label><input type="checkbox" name="cp-avail" value="📱 Digital"> 📱 Digital</label>
+                            <label><input type="checkbox" name="cp-avail" value="🎧 Audiobook"> 🎧 Audiobook</label>
+                        </div>
+                    </div>
+                    <input type="url" id="cp-link" placeholder="🔗 Seu link de afiliado / compra (Opcional)">
+                    <textarea id="cp-notes" rows="2" placeholder="Por que você recomenda esta leitura?" required></textarea>
+                    <button type="submit" class="btn-primary">+ Publicar Indicação</button>
+                </form>
             </div>
 
             <h3 style="margin-bottom: 14px; color: var(--primary);">🌟 Minhas Indicações Especiais</h3>
