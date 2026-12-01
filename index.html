@@ -3,36 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nosso Clube do Livro</title>
+    <title>Nosso Clube Cultural</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="header-content">
-            <h1>📖 Nosso Clube do Livro</h1>
-            <p>Leituras, diário, resenhas do grupo e biblioteca compartilhada</p>
+            <h1>📖 Nosso Clube Cultural</h1>
+            <p>Leituras, encontros da galera, resenhas e indicações</p>
         </div>
     </header>
 
-    <!-- Navegação das 5 Abas -->
-    <nav class="tabs">
+    <!-- NÍVEL 1: Menu Principal -->
+    <nav class="main-nav">
+        <button class="main-btn active" data-main="leitura">📚 Leitura</button>
+        <button class="main-btn" data-main="encontros">📅 Mural de Encontros</button>
+        <button class="main-btn" data-main="criadora">✨ Cantinho da Criadora</button>
+    </nav>
+
+    <!-- NÍVEL 2: Sub-abas exclusivas de LEITURA -->
+    <nav class="sub-tabs" id="leitura-subtabs">
         <button class="tab-btn active" data-tab="lidos">✅ Lidos no Ano</button>
         <button class="tab-btn" data-tab="quero-ler">📌 Quero Ler</button>
         <button class="tab-btn" data-tab="diario">✍️ Diário de Leitura</button>
         <button class="tab-btn" data-tab="clube">👥 Clube & Resenhas</button>
-        <button class="tab-btn" data-tab="acervo">📚 Acervo & Trocas</button>
+        <button class="tab-btn" data-tab="top5">🏆 Top 5 do Clube</button>
+        <button class="tab-btn" data-tab="acervo">🔄 Acervo & Trocas</button>
     </nav>
 
     <main class="container">
-        <!-- Formulário Dinâmico -->
-        <section class="card form-section">
-            <h2 id="form-heading">Adicionar livro em: Lidos no Ano</h2>
+        <!-- Formulário de Livros (Sub-abas de Leitura) -->
+        <section class="card form-section" id="book-form-section">
+            <h2 id="form-heading">Adicionar em: ✅ Lidos no Ano</h2>
             <form id="book-form">
-                <input type="text" id="title" placeholder="Título do livro (ex: O Nome do Vento)" required>
+                <input type="text" id="title" placeholder="Título do livro, mangá ou manhwa" required>
                 <input type="text" id="author" placeholder="Autor(a)" required>
 
-                <!-- Campos extras que mudam conforme a aba -->
-                <div class="row" id="row-person">
+                <div class="row">
                     <input type="text" id="member-name" placeholder="Seu nome (ex: Ana)">
                     <select id="theme">
                         <option value="Fantasia">🐉 Fantasia</option>
@@ -45,17 +52,16 @@
                     </select>
                 </div>
 
-                <div class="row" id="row-rating-status">
+                <div class="row">
                     <select id="rating">
-                        <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (5/5 - Favorito)</option>
-                        <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (4/5 - Muito bom)</option>
-                        <option value="⭐⭐⭐">⭐⭐⭐ (3/5 - Bom)</option>
-                        <option value="⭐⭐">⭐⭐ (2/5 - Regular)</option>
-                        <option value="⭐">⭐ (1/5 - Não curti)</option>
-                        <option value="Sem nota">⏳ Ainda sem nota</option>
+                        <option value="5">⭐⭐⭐⭐⭐ (5/5 - Favorito)</option>
+                        <option value="4">⭐⭐⭐⭐ (4/5 - Muito bom)</option>
+                        <option value="3">⭐⭐⭐ (3/5 - Bom)</option>
+                        <option value="2">⭐⭐ (2/5 - Regular)</option>
+                        <option value="1">⭐ (1/5 - Não curti)</option>
+                        <option value="0">⏳ Ainda sem nota</option>
                     </select>
 
-                    <!-- Específico para Acervo & Trocas -->
                     <select id="acervo-type" style="display: none;">
                         <option value="🤝 Empréstimo (Físico)">🤝 Físico: Empréstimo</option>
                         <option value="🔄 Troca (Físico)">🔄 Físico: Troca</option>
@@ -64,9 +70,8 @@
                     </select>
                 </div>
 
-                <!-- Campo de arquivo (aparece na aba Acervo para testes) -->
                 <div id="digital-upload-box" style="display: none;">
-                    <label class="file-label">Anexar E-book (EPUB/PDF - ativaremos o envio na nuvem com o Google Firebase):</label>
+                    <label class="file-label">Anexar E-book (EPUB/PDF - ativaremos o envio na nuvem com o Firebase):</label>
                     <input type="file" id="file-input" accept=".epub,.pdf,.mobi">
                 </div>
 
@@ -75,9 +80,17 @@
             </form>
         </section>
 
-        <!-- Filtros por Tema (Aparecem na aba Acervo) -->
+        <!-- Banner explicativo do Top 5 (Sub-aba de Leitura) -->
+        <div id="top5-banner" class="card" style="display: none; margin-bottom: 20px; text-align: center;">
+            <h2 style="color: var(--primary);">🏆 Top 5 Melhores Leituras do Clube</h2>
+            <p style="font-family: sans-serif; font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                Ranking gerado automaticamente com base nas maiores notas avaliadas em <strong>Clube & Resenhas</strong>!
+            </p>
+        </div>
+
+        <!-- Filtros por Tema (Sub-aba Acervo) -->
         <section id="theme-filters" class="filter-bar" style="display: none;">
-            <span>Filtrar por tema:</span>
+            <span>Filtrar por gênero:</span>
             <button class="filter-btn active" data-filter="Todos">Todos</button>
             <button class="filter-btn" data-filter="Fantasia">Fantasia</button>
             <button class="filter-btn" data-filter="Romance">Romance</button>
@@ -88,7 +101,84 @@
             <button class="filter-btn" data-filter="Clássicos / Outros">Outros</button>
         </section>
 
-        <!-- Lista de Livros -->
+        <!-- SEÇÃO INDEPENDENTE: Mural de Encontros (Estilo Mural de Faculdade) -->
+        <section id="meetings-view" style="display: none;">
+            <div class="card form-section">
+                <h2>📌 Publicar no Mural de Encontros</h2>
+                <form id="meeting-form">
+                    <div class="row">
+                        <select id="meet-category" required>
+                            <option value="📚 Leitura">📚 Tema: Leitura</option>
+                            <option value="🎬 Filmes & Séries">🎬 Tema: Filmes & Séries</option>
+                            <option value="⛩️ Animes & Mangás">⛩️ Tema: Animes & Mangás</option>
+                            <option value="🎮 Games">🎮 Tema: Games</option>
+                            <option value="🎵 Música">🎵 Tema: Música</option>
+                            <option value="☕ Bate-papo Geral">☕ Tema: Bate-papo Geral</option>
+                        </select>
+                        <select id="meet-format">
+                            <option value="💻 Online (Meet / Discord)">💻 Encontro Online</option>
+                            <option value="📍 Presencial">📍 Encontro Presencial</option>
+                        </select>
+                    </div>
+
+                    <input type="text" id="meet-title" placeholder="O que vamos fazer/debater? (ex: Debate Duna, Maratona Studio Ghibli, Jogatina...)" required>
+                    
+                    <div class="row">
+                        <input type="text" id="meet-datetime" placeholder="Dia e horário (ex: Sábado, 15/05 às 16h)" required>
+                        <input type="text" id="meet-host" placeholder="Organizado por (Seu nome)" required>
+                    </div>
+
+                    <input type="text" id="meet-location" placeholder="Link da chamada (Meet/Discord) OU Endereço do local" required>
+                    <textarea id="meet-desc" rows="2" placeholder="Detalhes extras (ex: Ler até o cap. 10, confirmar presença no grupo...)"></textarea>
+                    <button type="submit" class="btn-primary">+ Fixar Aviso no Mural</button>
+                </form>
+            </div>
+
+            <!-- Filtro de Categorias do Mural -->
+            <div class="filter-bar" id="meet-filters">
+                <span>Filtrar mural por tema:</span>
+                <button class="meet-filter-btn active" data-mfilter="Todos">Todos</button>
+                <button class="meet-filter-btn" data-mfilter="📚 Leitura">📚 Leitura</button>
+                <button class="meet-filter-btn" data-mfilter="🎬 Filmes & Séries">🎬 Filmes & Séries</button>
+                <button class="meet-filter-btn" data-mfilter="⛩️ Animes & Mangás">⛩️ Animes & Mangás</button>
+                <button class="meet-filter-btn" data-mfilter="🎮 Games">🎮 Games</button>
+                <button class="meet-filter-btn" data-mfilter="🎵 Música">🎵 Música</button>
+                <button class="meet-filter-btn" data-mfilter="☕ Bate-papo Geral">☕ Geral</button>
+            </div>
+        </section>
+
+        <!-- SEÇÃO INDEPENDENTE: Cantinho da Criadora (Multitema) -->
+        <section id="creator-view" style="display: none;">
+            <div class="card creator-card">
+                <h2>✨ Bem-vindos ao nosso espaço cultural!</h2>
+                <p class="creator-bio">
+                    Criei este cantinho para reunir nossas paixões: livros, histórias em quadrinhos, filmes, séries, músicas e jogos. Aqui compartilho minhas indicações pessoais de tudo o que tenho consumido e adorado. Fiquem à vontade para explorar e me mandar sugestões!
+                </p>
+
+                <h3>📱 Minhas Redes & Caixa de Sugestões</h3>
+                <p style="font-family: sans-serif; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">
+                    Tem alguma indicação de livro, série, música ou ideia para o site? Me chama por aqui:
+                </p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" class="social-btn">📸 Instagram</a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn">🎵 TikTok</a>
+                    <a href="https://skoob.com.br" target="_blank" class="social-btn">📚 Skoob / Letterboxd</a>
+                    <a href="https://wa.me/" target="_blank" class="social-btn">💬 Sugestões no WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="filter-bar" id="creator-filters" style="margin-top: 24px;">
+                <span>Minhas indicações por tema:</span>
+                <button class="creator-filter-btn active" data-cfilter="Todos">Todos</button>
+                <button class="creator-filter-btn" data-cfilter="📚 Leitura">📚 Leitura</button>
+                <button class="creator-filter-btn" data-cfilter="🎬 Filmes & Séries">🎬 Filmes & Séries</button>
+                <button class="creator-filter-btn" data-cfilter="⛩️ Animes & Mangás">⛩️ Animes & Mangás</button>
+                <button class="creator-filter-btn" data-cfilter="🎮 Games">🎮 Games</button>
+                <button class="creator-filter-btn" data-cfilter="🎵 Música">🎵 Música</button>
+            </div>
+        </section>
+
+        <!-- Grade Principal de Cards (Usada por Leitura, Mural e Criadora) -->
         <section id="books-grid" class="grid"></section>
     </main>
 
