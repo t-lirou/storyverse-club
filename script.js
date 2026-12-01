@@ -10,130 +10,10 @@ const tabNames = {
     'acervo': '🔄 Acervo & Trocas'
 };
 
-// Dados de Leitura (Exemplos iniciais)
-let books = JSON.parse(localStorage.getItem('clubeLivroV4')) || [
-    {
-        id: 1,
-        tab: 'lidos',
-        title: 'Torto Arado',
-        author: 'Itamar Vieira Junior',
-        member: 'Você',
-        theme: 'Clássicos / Outros',
-        readFormat: '📖 Li no Físico',
-        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
-        rating: 5,
-        acervoType: '',
-        affiliateLink: 'https://www.amazon.com.br',
-        notes: 'Leitura marcante do ano.'
-    },
-    {
-        id: 2,
-        tab: 'quero-ler',
-        title: 'O Priorado da Laranjeira',
-        author: 'Samantha Shannon',
-        member: 'Você',
-        theme: 'Fantasia',
-        readFormat: '⏳ Ainda não li',
-        availableFormats: ['📖 Físico', '📱 Digital'],
-        rating: 0,
-        acervoType: '',
-        affiliateLink: '',
-        notes: 'Próxima fantasia épica da lista.'
-    },
-    {
-        id: 3,
-        tab: 'diario',
-        title: 'A Biblioteca da Meia-Noite',
-        author: 'Matt Haig',
-        member: 'Você',
-        theme: 'Ficção Científica',
-        readFormat: '🎧 Ouvi em Audiobook',
-        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
-        rating: 4,
-        acervoType: '',
-        affiliateLink: '',
-        notes: 'Narração impecável! Reflexão incrível sobre escolhas.'
-    },
-    {
-        id: 4,
-        tab: 'clube',
-        title: 'Jantar Secreto',
-        author: 'Raphael Montes',
-        member: 'Mariana',
-        theme: 'Suspense / Thriller',
-        readFormat: '📱 Li no Digital',
-        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
-        rating: 5,
-        acervoType: '',
-        affiliateLink: '',
-        notes: 'O final me deixou sem palavras! Melhor escolha do clube.'
-    },
-    {
-        id: 5,
-        tab: 'clube',
-        title: 'Omniscient Reader\'s Viewpoint',
-        author: 'Sing Shong',
-        member: 'Lucas',
-        theme: 'Mangá / Manhwa / HQ',
-        readFormat: '📱 Li no Digital',
-        availableFormats: ['📖 Físico', '📱 Digital'],
-        rating: 5,
-        acervoType: '',
-        affiliateLink: '',
-        notes: 'Manhwa viciante demais para ler em grupo.'
-    },
-    {
-        id: 6,
-        tab: 'acervo',
-        title: 'Duna (Edição Capa Dura)',
-        author: 'Frank Herbert',
-        member: 'Lucas',
-        theme: 'Ficção Científica',
-        readFormat: '📖 Li no Físico',
-        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
-        rating: 5,
-        acervoType: '🤝 Empréstimo (Físico)',
-        affiliateLink: '',
-        notes: 'Disponível para emprestar por 30 dias.'
-    }
-];
-
-// Dados do Mural de Encontros
-let meetings = JSON.parse(localStorage.getItem('clubeEncontrosV3')) || [
-    {
-        id: 101,
-        title: 'Debate Final: Jantar Secreto',
-        format: '💻 Online (Meet / Discord)',
-        datetime: 'Domingo, 18h00',
-        location: 'https://meet.google.com',
-        host: 'Você',
-        desc: 'Vamos comentar os capítulos finais e escolher o próximo livro do mês!'
-    }
-];
-
-// Indicações da Criadora (Focado apenas em Leitura + Link de Afiliado)
-const creatorPicks = [
-    {
-        title: 'A Sombra do Vento',
-        author: 'Carlos Ruiz Zafón',
-        theme: 'Clássicos / Outros',
-        readFormat: '📖 Li no Físico',
-        availableFormats: ['📖 Físico', '📱 Digital', '🎧 Audiobook'],
-        rating: 5,
-        affiliateLink: 'https://www.amazon.com.br',
-        notes: 'Um livro sobre o amor pelos livros, cheio de mistério e uma escrita poética inesquecível.'
-    },
-    {
-        title: 'Omniscient Reader\'s Viewpoint',
-        author: 'Sing Shong',
-        theme: 'Mangá / Manhwa / HQ',
-        readFormat: '📱 Li no Digital',
-        availableFormats: ['📖 Físico', '📱 Digital'],
-        rating: 5,
-        affiliateLink: 'https://www.amazon.com.br',
-        notes: 'Para quem quer começar nos manhwas com uma história inteligente e viciante.'
-    }
-];
+// Listas começam 100% limpas para você preencher
+let books = JSON.parse(localStorage.getItem('storyverseBooks')) || [];
+let meetings = JSON.parse(localStorage.getItem('storyverseMeetings')) || [];
+let creatorPicks = JSON.parse(localStorage.getItem('storyverseCreatorPicks')) || [];
 
 // Elementos
 const mainButtons = document.querySelectorAll('.main-btn');
@@ -149,6 +29,7 @@ const booksGrid = document.getElementById('books-grid');
 
 const bookForm = document.getElementById('book-form');
 const meetingForm = document.getElementById('meeting-form');
+const creatorForm = document.getElementById('creator-form');
 const acervoExtra = document.getElementById('acervo-extra');
 const acervoSelect = document.getElementById('acervo-type');
 const digitalBox = document.getElementById('digital-upload-box');
@@ -236,7 +117,6 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 bookForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    // Pega todos os formatos disponíveis marcados nas caixinhas
     const selectedAvail = Array.from(document.querySelectorAll('input[name="avail-format"]:checked'))
         .map(cb => cb.value);
 
@@ -256,7 +136,7 @@ bookForm.addEventListener('submit', (e) => {
     };
 
     books.unshift(newBook);
-    localStorage.setItem('clubeLivroV4', JSON.stringify(books));
+    localStorage.setItem('storyverseBooks', JSON.stringify(books));
     bookForm.reset();
     renderBooks();
 });
@@ -275,21 +155,52 @@ meetingForm.addEventListener('submit', (e) => {
     };
 
     meetings.unshift(newMeeting);
-    localStorage.setItem('clubeEncontrosV3', JSON.stringify(meetings));
+    localStorage.setItem('storyverseMeetings', JSON.stringify(meetings));
     meetingForm.reset();
     renderMeetings();
 });
 
+// Salvar Indicação da Criadora
+creatorForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const selectedAvail = Array.from(document.querySelectorAll('input[name="cp-avail"]:checked'))
+        .map(cb => cb.value);
+
+    const newPick = {
+        id: Date.now(),
+        title: document.getElementById('cp-title').value,
+        author: document.getElementById('cp-author').value,
+        theme: document.getElementById('cp-theme').value,
+        readFormat: document.getElementById('cp-read-format').value,
+        availableFormats: selectedAvail,
+        rating: Number(document.getElementById('cp-rating').value),
+        affiliateLink: document.getElementById('cp-link').value.trim(),
+        notes: document.getElementById('cp-notes').value
+    };
+
+    creatorPicks.unshift(newPick);
+    localStorage.setItem('storyverseCreatorPicks', JSON.stringify(creatorPicks));
+    creatorForm.reset();
+    renderCreatorPicks();
+});
+
 function deleteBook(id) {
     books = books.filter(b => b.id !== id);
-    localStorage.setItem('clubeLivroV4', JSON.stringify(books));
+    localStorage.setItem('storyverseBooks', JSON.stringify(books));
     renderBooks();
 }
 
 function deleteMeeting(id) {
     meetings = meetings.filter(m => m.id !== id);
-    localStorage.setItem('clubeEncontrosV3', JSON.stringify(meetings));
+    localStorage.setItem('storyverseMeetings', JSON.stringify(meetings));
     renderMeetings();
+}
+
+function deleteCreatorPick(id) {
+    creatorPicks = creatorPicks.filter(p => p.id !== id);
+    localStorage.setItem('storyverseCreatorPicks', JSON.stringify(creatorPicks));
+    renderCreatorPicks();
 }
 
 // Renderizar Livros
@@ -415,9 +326,14 @@ function renderMeetings() {
     });
 }
 
-// Renderizar Indicações da Criadora (Focado em Leitura + Link de compra)
+// Renderizar Indicações da Criadora
 function renderCreatorPicks() {
     booksGrid.innerHTML = '';
+    if (creatorPicks.length === 0) {
+        booksGrid.innerHTML = '<p style="color: #6e6259; font-family: sans-serif;">Nenhuma indicação publicada ainda.</p>';
+        return;
+    }
+
     creatorPicks.forEach(pick => {
         const availText = (pick.availableFormats && pick.availableFormats.length > 0)
             ? `<p class="avail-info"><strong>Disponível em:</strong> ${pick.availableFormats.join(' • ')}</p>`
@@ -441,6 +357,10 @@ function renderCreatorPicks() {
                 <p style="margin: 8px 0;">${renderStars(pick.rating)}</p>
                 <p class="notes">${pick.notes}</p>
                 ${buyButton}
+            </div>
+            <div class="card-footer">
+                <span>✨ Indicação da Criadora</span>
+                <button class="btn-delete" onclick="deleteCreatorPick(${pick.id})">Remover</button>
             </div>
         `;
         booksGrid.appendChild(card);
