@@ -1,0 +1,257 @@
+:root {
+    --bg: #f7f3eb;
+    --card: #ffffff;
+    --primary: #8c4a32;
+    --primary-hover: #6e3824;
+    --accent: #e8dfd1;
+    --text: #2c241e;
+    --text-muted: #6e6259;
+    --border: #dfd6c7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', 'Segoe UI', serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    padding-bottom: 60px;
+}
+
+header {
+    background-color: var(--primary);
+    color: #fffaf3;
+    text-align: center;
+    padding: 32px 20px;
+}
+
+header h1 {
+    font-size: 1.9rem;
+    margin-bottom: 6px;
+}
+
+header p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* Abas */
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px;
+    background-color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+}
+
+.tab-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.tab-btn:hover {
+    border-color: var(--primary);
+}
+
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(44, 36, 30, 0.05);
+}
+
+.form-section {
+    margin-bottom: 28px;
+}
+
+.form-section h2 {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+    color: var(--primary);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .row { flex-direction: column; }
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fcfaf7;
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+}
+
+.file-label {
+    display: block;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+/* Filtros */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+}
+
+.filter-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.filter-btn.active {
+    background: var(--text);
+    color: white;
+}
+
+/* Grade de Livros */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.book-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.badge {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.75rem;
+    padding: 4px 9px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.book-card h3 {
+    font-size: 1.15rem;
+    margin-top: 4px;
+}
+
+.author {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.notes {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text);
+    background: #fcfaf7;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.btn-delete {
+    background: transparent;
+    color: #b83b3b;
+    border: 1px solid #b83b3b;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.btn-delete:hover {
+    background: #b83b3b;
+    color: white;
+}
